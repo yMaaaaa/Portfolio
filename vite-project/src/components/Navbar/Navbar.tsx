@@ -1,18 +1,23 @@
 import { Link, NavLink, useLocation } from "react-router-dom";
 import "./Navbar.css";
 
+interface NavbarProps {
+  theme: "light" | "space";
+  onToggleTheme: () => void;
+}
+
 const pages = [
   { to: "/", label: "Accueil", end: true },
   { to: "/cv", label: "Curriculum Vitae" },
   { to: "/stage", label: "Stages", stage: true },
   { to: "/ateliers-pro", label: "Ateliers Pro" },
-  { to: "/projects", label: "Projets" },
+  { to: "/projects", label: "Projets perso" },
   { to: "/veille", label: "Veille" },
   { to: "/competences", label: "Compétences" },
   { to: "/contact", label: "Contact" },
 ];
 
-export default function Navbar() {
+export default function Navbar({ theme, onToggleTheme }: NavbarProps) {
   const { pathname } = useLocation();
 
   return (
@@ -50,6 +55,18 @@ export default function Navbar() {
                 )}
               </li>
             ))}
+            <li className="nav-item nav-item--theme">
+              <button
+                className="theme-toggle"
+                type="button"
+                aria-pressed={theme === "space"}
+                aria-label={theme === "space" ? "Activer le thème clair" : "Activer le thème spatial"}
+                onClick={onToggleTheme}
+              >
+                <span aria-hidden="true">{theme === "space" ? "☀️" : "🌙"}</span>
+                <span>{theme === "space" ? "Clair" : "Espace"}</span>
+              </button>
+            </li>
           </ul>
         </nav>
       </div>

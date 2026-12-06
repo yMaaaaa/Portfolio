@@ -2,8 +2,8 @@
 
 :root {
   font-family: "DM Sans", sans-serif;
-  color: #171f22;
-  background: #c1d1cf;
+  color: var(--mist);
+  background: var(--ink);
   font-synthesis: none;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
@@ -15,7 +15,23 @@
   --stone: #666b64;
   --ink: #c1d1cf;
   --white: #171f22;
+  --theme-foreground-rgb: 23 31 34;
+  --theme-surface-rgb: 193 209 207;
+  --theme-accent-rgb: 116 139 145;
   --ease: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+:root[data-theme="space"] {
+  color-scheme: dark;
+  --mist: #eee8ff;
+  --sage: #b69aff;
+  --slate: #c9b9e8;
+  --stone: #d7c8f2;
+  --ink: #090713;
+  --white: #f7f2ff;
+  --theme-foreground-rgb: 235 228 255;
+  --theme-surface-rgb: 13 10 25;
+  --theme-accent-rgb: 179 143 255;
 }
 
 * {
@@ -25,7 +41,7 @@
 html {
   min-width: 320px;
   scroll-behavior: smooth;
-  scrollbar-color: #748b91 var(--ink);
+  scrollbar-color: var(--sage) var(--ink);
 }
 
 body {
@@ -36,6 +52,9 @@ body {
   background: var(--ink);
   color: var(--mist);
   font-family: "DM Sans", sans-serif;
+  transition:
+    background-color 0.45s ease,
+    color 0.45s ease;
 }
 
 button,
@@ -106,7 +125,7 @@ button {
 .page-intro {
   max-width: 760px;
   margin: 22px 0 0;
-  color: rgb(23 31 34 / 75%);
+  color: rgb(var(--theme-foreground-rgb) / 75%);
   font-size: 1.05rem;
   line-height: 1.8;
 }
@@ -122,11 +141,11 @@ button {
   position: relative;
   overflow: hidden;
   padding: clamp(24px, 4vw, 36px);
-  border: 1px solid rgb(23 31 34 / 15%);
+  border: 1px solid rgb(var(--theme-foreground-rgb) / 15%);
   border-radius: 24px;
   background:
-    linear-gradient(135deg, rgb(23 31 34 / 4%), transparent 50%),
-    rgb(116 139 145 / 2%);
+    linear-gradient(135deg, rgb(var(--theme-foreground-rgb) / 4%), transparent 50%),
+    rgb(var(--theme-accent-rgb) / 2%);
   transition:
     transform 0.4s var(--ease),
     border-color 0.4s var(--ease),
@@ -135,7 +154,7 @@ button {
 
 .card:hover {
   transform: translateY(-5px);
-  border-color: rgb(23 31 34 / 75%);
+  border-color: rgb(var(--theme-foreground-rgb) / 75%);
 }
 
 .card h2,
@@ -147,7 +166,7 @@ button {
 
 .card p {
   margin: 0 0 14px;
-  color: rgb(23 31 34 / 75%);
+  color: rgb(var(--theme-foreground-rgb) / 75%);
   font-size: 0.95rem;
   line-height: 1.7;
 }
@@ -165,7 +184,7 @@ button {
 
 .tag {
   padding: 6px 12px;
-  border: 1px solid rgb(23 31 34 / 20%);
+  border: 1px solid rgb(var(--theme-foreground-rgb) / 20%);
   border-radius: 100px;
   color: var(--mist);
   font-size: 0.68rem;
@@ -179,7 +198,7 @@ button {
   gap: 16px;
   width: fit-content;
   padding: 12px 21px;
-  border: 1px solid rgb(23 31 34 / 35%);
+  border: 1px solid rgb(var(--theme-foreground-rgb) / 35%);
   border-radius: 100px;
   color: var(--mist);
   font-size: 0.75rem;
@@ -202,8 +221,8 @@ button {
   justify-content: space-between;
   gap: 18px;
   padding: 26px clamp(24px, 8vw, 140px);
-  border-top: 1px solid rgb(23 31 34 / 10%);
-  color: rgb(23 31 34 / 75%);
+  border-top: 1px solid rgb(var(--theme-foreground-rgb) / 10%);
+  color: rgb(var(--theme-foreground-rgb) / 75%);
   font-size: 0.72rem;
   letter-spacing: 0.06em;
 }
@@ -227,13 +246,13 @@ button {
 .projects-container .category-badge,
 .atelier-card-top > span,
 .stage-back-link {
-  color: #171f22;
+  color: var(--mist);
 }
 
 .text-link {
   color: var(--mist);
   text-decoration: underline;
-  text-decoration-color: rgb(23 31 34 / 75%);
+  text-decoration-color: rgb(var(--theme-foreground-rgb) / 75%);
   text-underline-offset: 4px;
 }
 

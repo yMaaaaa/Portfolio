@@ -15,7 +15,7 @@
 }
 
 .stage-choice:hover {
-  border-color: rgb(23 31 34 / 75%);
+  border-color: rgb(var(--theme-foreground-rgb) / 75%);
   transform: translateY(-5px);
 }
 
@@ -30,8 +30,8 @@
 .stage-facts {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  border-top: 1px solid rgb(23 31 34 / 15%);
-  border-bottom: 1px solid rgb(23 31 34 / 15%);
+  border-top: 1px solid rgb(var(--theme-foreground-rgb) / 15%);
+  border-bottom: 1px solid rgb(var(--theme-foreground-rgb) / 15%);
 }
 
 .stage-facts > div {
@@ -39,7 +39,7 @@
   flex-direction: column;
   gap: 8px;
   padding: 22px 18px;
-  border-right: 1px solid rgb(23 31 34 / 12%);
+  border-right: 1px solid rgb(var(--theme-foreground-rgb) / 12%);
 }
 
 .stage-facts > div:first-child {
@@ -81,7 +81,7 @@
 
 .stage-section > p:not(.section-label) {
   max-width: 820px;
-  color: rgb(23 31 34 / 75%);
+  color: rgb(var(--theme-foreground-rgb) / 75%);
   font-size: 0.98rem;
   line-height: 1.8;
 }
@@ -121,17 +121,17 @@
 
 .stage-gallery-item figcaption {
   margin-top: 9px;
-  color: rgb(23 31 34 / 70%);
+  color: rgb(var(--theme-foreground-rgb) / 70%);
   font-size: 0.78rem;
 }
 
 .stage-learning {
   padding: clamp(28px, 5vw, 55px);
-  border: 1px solid rgb(23 31 34 / 12%);
+  border: 1px solid rgb(var(--theme-foreground-rgb) / 12%);
   border-radius: 28px;
   background:
-    radial-gradient(circle at 85% 10%, rgb(116 139 145 / 10%), transparent 30rem),
-    rgb(23 31 34 / 2%);
+    radial-gradient(circle at 85% 10%, rgb(var(--theme-accent-rgb) / 10%), transparent 30rem),
+    rgb(var(--theme-foreground-rgb) / 2%);
 }
 
 .stage-learning > p:last-of-type {
@@ -140,15 +140,15 @@
 
 .stage-competencies {
   padding: clamp(24px, 5vw, 48px);
-  border: 1px solid rgb(23 31 34 / 12%);
+  border: 1px solid rgb(var(--theme-foreground-rgb) / 12%);
   border-radius: 26px;
-  background: rgb(23 31 34 / 2%);
+  background: rgb(var(--theme-foreground-rgb) / 2%);
 }
 
 .stage-mapping {
   overflow: hidden;
   margin-top: 30px;
-  border: 1px solid rgb(23 31 34 / 16%);
+  border: 1px solid rgb(var(--theme-foreground-rgb) / 16%);
   border-radius: 15px;
 }
 
@@ -158,24 +158,24 @@
 }
 
 .stage-mapping-row + .stage-mapping-row {
-  border-top: 1px solid rgb(23 31 34 / 13%);
+  border-top: 1px solid rgb(var(--theme-foreground-rgb) / 13%);
 }
 
 .stage-mapping-row > span {
   min-width: 0;
   padding: 16px;
-  color: rgb(23 31 34 / 75%);
+  color: rgb(var(--theme-foreground-rgb) / 75%);
   font-size: 0.85rem;
   line-height: 1.6;
   overflow-wrap: anywhere;
 }
 
 .stage-mapping-row > span + span {
-  border-left: 1px solid rgb(23 31 34 / 13%);
+  border-left: 1px solid rgb(var(--theme-foreground-rgb) / 13%);
 }
 
 .stage-mapping-header {
-  background: rgb(23 31 34 / 5%);
+  background: rgb(var(--theme-foreground-rgb) / 5%);
 }
 
 .stage-mapping-header > span {
@@ -197,7 +197,7 @@
 .stage-competency-code {
   display: block;
   margin-bottom: 6px;
-  color: #636467;
+  color: rgb(var(--theme-foreground-rgb) / 75%);
   font-size: 0.72rem;
   font-weight: 700;
   letter-spacing: 0.06em;
@@ -225,7 +225,7 @@
 
   .stage-facts > div:nth-child(3),
   .stage-facts > div:nth-child(4) {
-    border-top: 1px solid rgb(23 31 34 / 12%);
+    border-top: 1px solid rgb(var(--theme-foreground-rgb) / 12%);
   }
 
   .stage-mapping-row > span {
@@ -251,7 +251,7 @@
   }
 
   .stage-facts > div + div {
-    border-top: 1px solid rgb(23 31 34 / 12%);
+    border-top: 1px solid rgb(var(--theme-foreground-rgb) / 12%);
   }
 
   .stage-competencies {
@@ -263,7 +263,7 @@
   }
 
   .stage-mapping-row > span + span {
-    border-top: 1px solid rgb(23 31 34 / 10%);
+    border-top: 1px solid rgb(var(--theme-foreground-rgb) / 10%);
     border-left: 0;
   }
 

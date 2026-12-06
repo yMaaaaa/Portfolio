@@ -24,7 +24,7 @@
   grid-template-columns: 115px 1fr;
   gap: 18px;
   padding: 21px 0;
-  border-top: 1px solid rgb(23 31 34 / 13%);
+  border-top: 1px solid rgb(var(--theme-foreground-rgb) / 13%);
 }
 
 .cv-timeline li > span {
@@ -42,7 +42,7 @@
 .cv-timeline p,
 .cv-contact {
   margin: 0;
-  color: rgb(23 31 34 / 75%);
+  color: rgb(var(--theme-foreground-rgb) / 75%);
   font-size: 0.9rem;
   line-height: 1.65;
 }

@@ -1,4 +1,4 @@
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import { BrowserRouter as Router, Link, Route, Routes } from "react-router-dom";
 import emailjs from "@emailjs/browser";
 import "./App.css";
@@ -9,16 +9,40 @@ import CurriculumVitae from "./pages/CurriculumVitae";
 import Stage from "./pages/Stage";
 import PageMotion from "./components/PageMotion/PageMotion";
 
+type Theme = "light" | "space";
+
 function App() {
+  const [theme, setTheme] = useState<Theme>(() =>
+    localStorage.getItem("portfolio-theme") === "space" ? "space" : "light",
+  );
+
   useEffect(() => {
     emailjs.init("dXvlabuIz8Joye0NS");
   }, []);
 
+  useEffect(() => {
+    document.documentElement.dataset.theme = theme;
+    localStorage.setItem("portfolio-theme", theme);
+  }, [theme]);
+
   return (
     <Router basename="/Portfolio/">
-      <div className="app">
+      <div className="app" data-theme={theme}>
+        <div className="space-background" aria-hidden="true">
+          <span className="space-planet space-planet--large" />
+          <span className="space-planet space-planet--small" />
+          <span className="space-star space-star--one" />
+          <span className="space-star space-star--two" />
+          <span className="space-star space-star--three" />
+          <span className="space-star space-star--four" />
+        </div>
         <PageMotion />
-        <Navbar />
+        <Navbar
+          theme={theme}
+          onToggleTheme={() =>
+            setTheme((currentTheme) => (currentTheme === "light" ? "space" : "light"))
+          }
+        />
         <main className="site-main">
           <Routes>
             <Route path="/" element={<Home />} />
@@ -39,7 +63,7 @@ function App() {
             {" · "}
             <Link to="/contact">Formulaire de contact</Link>
             {" · "}
-            <Link to="/projects">Projets complémentaires</Link>
+            <Link to="/projects">Projets perso</Link>
           </span>
         </footer>
       </div>

@@ -17,7 +17,7 @@
 
 .contact-hero-content p {
   margin: 14px 0 0;
-  color: rgb(23 31 34 / 75%);
+  color: rgb(var(--theme-foreground-rgb) / 75%);
   line-height: 1.7;
 }
 
@@ -41,7 +41,7 @@
 
 .contact-info-section > p {
   margin: 0 0 20px;
-  color: rgb(23 31 34 / 75%);
+  color: rgb(var(--theme-foreground-rgb) / 75%);
   line-height: 1.7;
 }
 
@@ -52,9 +52,9 @@
 
 .info-card {
   padding: 17px;
-  border: 1px solid rgb(23 31 34 / 12%);
+  border: 1px solid rgb(var(--theme-foreground-rgb) / 12%);
   border-radius: 16px;
-  background: rgb(23 31 34 / 2%);
+  background: rgb(var(--theme-foreground-rgb) / 2%);
 }
 
 .info-icon {
@@ -70,26 +70,26 @@
 
 .info-card p {
   margin: 3px 0;
-  color: rgb(23 31 34 / 75%);
+  color: rgb(var(--theme-foreground-rgb) / 75%);
   font-size: 0.86rem;
 }
 
 .info-card a {
   text-decoration: underline;
-  text-decoration-color: rgb(23 31 34 / 75%);
+  text-decoration-color: rgb(var(--theme-foreground-rgb) / 75%);
   text-underline-offset: 3px;
 }
 
 .info-subtext {
-  color: rgb(23 31 34 / 75%) !important;
+  color: rgb(var(--theme-foreground-rgb) / 75%) !important;
   font-size: 0.74rem !important;
 }
 
 .contact-form-section {
   padding: clamp(20px, 3vw, 32px);
-  border: 1px solid rgb(23 31 34 / 12%);
+  border: 1px solid rgb(var(--theme-foreground-rgb) / 12%);
   border-radius: 22px;
-  background: rgb(23 31 34 / 2%);
+  background: rgb(var(--theme-foreground-rgb) / 2%);
 }
 
 .contact-form {
@@ -112,28 +112,28 @@
 .form-group textarea {
   width: 100%;
   padding: 11px 13px;
-  border: 1px solid rgb(23 31 34 / 17%);
+  border: 1px solid rgb(var(--theme-foreground-rgb) / 17%);
   border-radius: 10px;
-  background: rgb(193 209 207 / 78%);
+  background: rgb(var(--theme-surface-rgb) / 78%);
   color: var(--mist);
   resize: vertical;
 }
 
 .form-group input::placeholder,
 .form-group textarea::placeholder {
-  color: rgb(23 31 34 / 75%);
+  color: rgb(var(--theme-foreground-rgb) / 75%);
 }
 
 .form-group input:focus,
 .form-group textarea:focus {
-  border-color: rgb(23 31 34 / 75%);
+  border-color: rgb(var(--theme-foreground-rgb) / 75%);
   outline: none;
 }
 
 .submit-button {
   justify-self: start;
   padding: 12px 21px;
-  border: 1px solid rgb(23 31 34 / 35%);
+  border: 1px solid rgb(var(--theme-foreground-rgb) / 35%);
   border-radius: 100px;
   background: transparent;
   color: var(--mist);
@@ -159,9 +159,9 @@
 .success-message,
 .error-message {
   padding: 12px;
-  border: 1px solid rgb(23 31 34 / 20%);
+  border: 1px solid rgb(var(--theme-foreground-rgb) / 20%);
   border-radius: 10px;
-  background: rgb(23 31 34 / 5%);
+  background: rgb(var(--theme-foreground-rgb) / 5%);
   color: var(--mist);
   font-size: 0.85rem;
 }
@@ -174,7 +174,7 @@
 .contact-cta {
   margin-top: 35px;
   padding: 26px 0 0;
-  border-top: 1px solid rgb(23 31 34 / 10%);
+  border-top: 1px solid rgb(var(--theme-foreground-rgb) / 10%);
 }
 
 .contact-cta .cta-content h2 {
@@ -185,7 +185,7 @@
 
 .contact-cta .cta-content p {
   margin: 0;
-  color: rgb(23 31 34 / 75%);
+  color: rgb(var(--theme-foreground-rgb) / 75%);
   font-size: 0.85rem;
 }
 

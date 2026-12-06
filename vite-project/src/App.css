@@ -1,7 +1,176 @@
 .app {
+  position: relative;
+  isolation: isolate;
   min-height: 100vh;
   overflow: clip;
   background:
-    radial-gradient(ellipse at 80% 15%, rgb(116 139 145 / 5%), transparent 34rem),
+    radial-gradient(ellipse at 80% 15%, rgb(var(--theme-accent-rgb) / 5%), transparent 34rem),
     var(--ink);
+  transition: background 0.45s ease;
+}
+
+.space-background {
+  position: fixed;
+  z-index: 0;
+  inset: 0;
+  overflow: hidden;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.6s ease;
+}
+
+.app[data-theme="space"] .space-background {
+  opacity: 1;
+}
+
+.space-background::before {
+  position: absolute;
+  inset: -35%;
+  background-image:
+    radial-gradient(1px 1px at 12% 18%, rgb(245 238 255 / 90%) 50%, transparent 100%),
+    radial-gradient(1px 1px at 68% 32%, rgb(245 238 255 / 80%) 50%, transparent 100%),
+    radial-gradient(2px 2px at 39% 77%, rgb(194 164 255 / 80%) 50%, transparent 100%),
+    radial-gradient(1px 1px at 83% 86%, rgb(245 238 255 / 85%) 50%, transparent 100%),
+    radial-gradient(1px 1px at 25% 55%, rgb(245 238 255 / 70%) 50%, transparent 100%);
+  background-size: 390px 390px;
+  content: "";
+  opacity: 0;
+  animation: none;
+  transition: opacity 0.6s ease;
+}
+
+.app[data-theme="space"] .space-background::before {
+  opacity: 0.55;
+  animation: starfield-drift 90s linear infinite;
+}
+
+.space-planet {
+  position: absolute;
+  display: block;
+  border-radius: 50%;
+  background: radial-gradient(circle at 32% 28%, #eee1ff 0, #a486e8 28%, #49316f 72%, #1c142b 100%);
+  box-shadow: 0 0 28px rgb(var(--theme-accent-rgb) / 22%);
+  opacity: 0;
+  transition: opacity 0.6s ease;
+}
+
+.app[data-theme="space"] .space-planet {
+  opacity: 0.68;
+}
+
+.space-planet--large {
+  top: 16%;
+  right: 12%;
+  width: 118px;
+  aspect-ratio: 1;
+}
+
+.app[data-theme="space"] .space-planet--large {
+  animation: planet-float 13s ease-in-out infinite;
+}
+
+.space-planet--large::after {
+  position: absolute;
+  inset: 27% -24%;
+  border: 1px solid rgb(224 203 255 / 55%);
+  border-radius: 50%;
+  content: "";
+  transform: rotate(-24deg);
+}
+
+.space-planet--small {
+  bottom: 17%;
+  left: 9%;
+  width: 34px;
+  aspect-ratio: 1;
+}
+
+.app[data-theme="space"] .space-planet--small {
+  animation: planet-float 10s ease-in-out -4s infinite;
+}
+
+.space-star {
+  position: absolute;
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: #f4edff;
+  box-shadow: 0 0 12px 2px rgb(218 195 255 / 75%);
+  opacity: 0;
+  transition: opacity 0.6s ease;
+}
+
+.app[data-theme="space"] .space-star {
+  opacity: 0.9;
+}
+
+.space-star--one {
+  top: 22%;
+  left: 19%;
+}
+
+.app[data-theme="space"] .space-star--one {
+  animation: star-float 12s ease-in-out infinite;
+}
+
+.space-star--two {
+  top: 68%;
+  left: 78%;
+}
+
+.app[data-theme="space"] .space-star--two {
+  animation: star-float 15s ease-in-out -4s infinite;
+}
+
+.space-star--three {
+  top: 82%;
+  left: 55%;
+}
+
+.app[data-theme="space"] .space-star--three {
+  animation: star-float 10s ease-in-out -2s infinite;
+}
+
+.space-star--four {
+  top: 42%;
+  left: 89%;
+}
+
+.app[data-theme="space"] .space-star--four {
+  animation: star-float 13s ease-in-out -7s infinite;
+}
+
+.site-main,
+.site-footer {
+  position: relative;
+  z-index: 1;
+}
+
+@keyframes starfield-drift {
+  from {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+  }
+  to {
+    transform: translate3d(4%, -3%, 0) rotate(3deg);
+  }
+}
+
+@keyframes planet-float {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -14px, 0);
+  }
+}
+
+@keyframes star-float {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(9px, -12px, 0);
+  }
 }
