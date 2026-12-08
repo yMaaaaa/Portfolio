@@ -46,6 +46,171 @@
   font-size: 0.82rem;
 }
 
+.veille-sources-link {
+  display: inline-flex;
+  margin-top: 18px;
+  color: var(--mist);
+  font-size: 0.78rem;
+  text-decoration: underline;
+  text-underline-offset: 5px;
+}
+
+.veille-synthesis {
+  padding: 38px 0;
+  border-block: 1px solid rgb(var(--theme-foreground-rgb) / 10%);
+  background: rgb(var(--theme-foreground-rgb) / 2%);
+}
+
+.veille-synthesis h2 {
+  max-width: 860px;
+  margin: 8px 0 12px;
+  color: var(--mist);
+  font: 500 clamp(1.7rem, 3vw, 2.8rem)/1.1 "Space Grotesk", sans-serif;
+  letter-spacing: -0.04em;
+}
+
+.veille-synthesis > .container > p:not(.section-label) {
+  max-width: 880px;
+  color: rgb(var(--theme-foreground-rgb) / 75%);
+  line-height: 1.7;
+}
+
+.veille-synthesis-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 18px;
+}
+
+.veille-synthesis-grid article {
+  padding: 18px;
+  border: 1px solid rgb(var(--theme-foreground-rgb) / 12%);
+  border-radius: 16px;
+}
+
+.veille-synthesis-grid h3 {
+  margin: 0 0 8px;
+  color: var(--mist);
+  font-size: 1rem;
+}
+
+.veille-synthesis-grid ul {
+  margin: 0;
+  padding-left: 20px;
+  color: rgb(var(--theme-foreground-rgb) / 75%);
+  line-height: 1.7;
+}
+
+.veille-synthesis-overview,
+.veille-synthesis-topic,
+.veille-professional-opinion {
+  margin-bottom: 24px;
+  padding: 24px;
+  border: 1px solid rgb(var(--theme-foreground-rgb) / 12%);
+  border-radius: 18px;
+  background: rgb(var(--theme-foreground-rgb) / 2%);
+}
+
+.veille-synthesis-topic h2,
+.veille-synthesis-overview h2,
+.veille-professional-opinion h2 {
+  max-width: 860px;
+  margin: 8px 0 12px;
+  color: var(--mist);
+  font: 500 clamp(1.45rem, 2.5vw, 2.25rem)/1.12 "Space Grotesk", sans-serif;
+  letter-spacing: -0.04em;
+}
+
+.veille-professional-opinion {
+  margin-top: 24px;
+  border-left: 3px solid rgb(var(--theme-accent-rgb) / 55%);
+  background:
+    linear-gradient(120deg, rgb(var(--theme-accent-rgb) / 7%), transparent 70%),
+    rgb(var(--theme-foreground-rgb) / 2%);
+}
+
+.veille-company-observations {
+  margin-top: 24px;
+  padding: 24px;
+  border: 1px solid rgb(var(--theme-foreground-rgb) / 12%);
+  border-radius: 18px;
+  background: rgb(var(--theme-foreground-rgb) / 2%);
+}
+
+.veille-company-observations h2 {
+  max-width: 860px;
+  margin: 8px 0 18px;
+  color: var(--mist);
+  font: 500 clamp(1.45rem, 2.5vw, 2.25rem)/1.12 "Space Grotesk", sans-serif;
+  letter-spacing: -0.04em;
+}
+
+.veille-company-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.veille-company-card {
+  display: grid;
+  grid-template-rows: 78px 1fr;
+  gap: 14px;
+  min-height: 210px;
+  padding: 18px;
+  border: 1px solid rgb(var(--theme-foreground-rgb) / 12%);
+  border-radius: 16px;
+  color: inherit;
+  text-decoration: none;
+  transition:
+    transform 0.25s var(--ease),
+    border-color 0.25s var(--ease),
+    background-color 0.25s ease;
+}
+
+.veille-company-card:hover,
+.veille-company-card:focus-visible {
+  transform: translateY(-3px);
+  border-color: rgb(var(--theme-foreground-rgb) / 55%);
+  background: rgb(var(--theme-foreground-rgb) / 4%);
+}
+
+.veille-company-logo {
+  display: block;
+  width: 100%;
+  height: 78px;
+  padding: 8px;
+  border: 1px solid rgb(var(--theme-foreground-rgb) / 22%);
+  border-radius: 14px;
+  background: rgb(255 255 255 / 88%);
+  object-fit: contain;
+}
+
+.veille-company-card h3 {
+  margin: 3px 0 8px;
+  color: var(--mist);
+  font: 500 1rem "Space Grotesk", sans-serif;
+}
+
+.veille-company-card p {
+  margin: 0;
+  color: rgb(var(--theme-foreground-rgb) / 75%);
+  font-size: 0.78rem;
+  line-height: 1.65;
+}
+
+.veille-company-link {
+  display: inline-block;
+  margin-top: 12px;
+  color: var(--mist);
+  font-size: 0.72rem;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.veille-source-card {
+  cursor: default;
+}
+
 .veille-container .container {
   width: min(100% - 48px, 1200px);
   margin-inline: auto;
@@ -275,6 +440,14 @@
 @media (max-width: 720px) {
   .veille-hero {
     padding-top: 32px;
+  }
+
+  .veille-synthesis-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .veille-company-grid {
+    grid-template-columns: 1fr;
   }
 
   .stats-grid {

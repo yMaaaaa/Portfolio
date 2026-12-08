@@ -36,6 +36,32 @@
   outline-offset: -5px;
 }
 
+.expandable-project-card__trigger {
+  text-decoration: none;
+}
+
+.expandable-project-card__indicators {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.expandable-project-card__indicators > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 7px 10px;
+  border: 1px solid rgb(var(--theme-foreground-rgb) / 14%);
+  border-radius: 100px;
+  color: rgb(var(--theme-foreground-rgb) / 80%);
+  font-size: 0.68rem;
+}
+
+.expandable-project-card__referential {
+  color: rgb(var(--theme-foreground-rgb) / 65%);
+  font-size: 0.68rem;
+}
+
 .expandable-project-card__icon {
   font-size: 1.65rem;
 }

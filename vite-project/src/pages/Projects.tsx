@@ -3,20 +3,28 @@ import { useState } from "react";
 import { Link } from "react-router-dom";
 import ProjectCard from "../components/ProjectCard/ProjectCard";
 
-interface Project {
+export interface Project {
+  id: string;
   title: string;
   description: string;
   details: string[];
   technologies: string[];
   competencies: string[];
+  participantCount: number;
+  referentialPoints: string[];
   images: { src: string; alt: string }[];
+  contentBlocks?: Array<
+    | { type: "text"; text: string }
+    | { type: "image"; src: string; alt: string }
+  >;
   category: string;
   icon: string;
   link?: string;
 }
 
-const projects: Project[] = [
+export const projects: Project[] = [
   {
+    id: "api-restful-e-commerce",
     title: "API RESTful E-commerce",
     description:
       "API backend pour un e-commerce fictif spécialisé dans la vente de voitures, avec authentification JWT et notifications par e-mail.",
@@ -31,6 +39,8 @@ const projects: Project[] = [
       "Développement backend",
       "Base de données relationnelle",
     ],
+    participantCount: 1,
+    referentialPoints: ["À compléter"],
     images: [
       {
         src: "/Portfolio/images/projets/placeholder.jpg",
@@ -42,6 +52,7 @@ const projects: Project[] = [
     link: "https://github.com/yMaaaaa/apiecom",
   },
   {
+    id: "drawmepix",
     title: "DrawMePix",
     description:
       "Éditeur de pixel art léger et multiplateforme, développé en Rust avec egui, pour créer et exporter des dessins pixelisés.",
@@ -58,10 +69,23 @@ const projects: Project[] = [
       "Traitement d'images",
       "Conception d'outils de dessin",
     ],
+    participantCount: 1,
+    referentialPoints: ["À compléter"],
     images: [
       {
         src: "/Portfolio/images/projets/drawmepix.png",
         alt: "DrawMePix",
+      },
+    ],
+    contentBlocks: [
+      {
+        type: "image",
+        src: "/Portfolio/images/projets/drawmepix.png",
+        alt: "Interface de DrawMePix",
+      },
+      {
+        type: "text",
+        text: "Cette interface présente le canvas de dessin et les principaux outils permettant de créer ou modifier une image pixel par pixel.",
       },
     ],
     category: "Application desktop",
@@ -128,7 +152,11 @@ export default function Projects() {
       <section className="projects-grid-section" aria-label="Liste des projets">
         <div className="projects-grid">
           {filteredProjects.map((project) => (
-            <ProjectCard key={project.title} {...project} />
+            <ProjectCard
+              key={project.title}
+              {...project}
+              detailPath={`/projects/${project.id}`}
+            />
           ))}
         </div>
       </section>

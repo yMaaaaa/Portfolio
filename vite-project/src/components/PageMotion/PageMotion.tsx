@@ -35,6 +35,8 @@ export default function PageMotion() {
   const { pathname } = useLocation();
 
   useEffect(() => {
+    window.scrollTo({ top: 0, left: 0, behavior: "auto" });
+
     const root = document.documentElement;
     const main = document.querySelector(".site-main");
     const reduceMotion = window.matchMedia(

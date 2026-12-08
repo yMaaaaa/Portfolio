@@ -1,5 +1,5 @@
 import "./Veille.css";
-import { useState } from "react";
+import { Link } from "react-router-dom";
 
 type Category =
   | "Étude"
@@ -8,7 +8,7 @@ type Category =
   | "Enquête"
   | "Pratique";
 
-interface NewsItem {
+export interface NewsItem {
   id: number;
   sortDate: string;
   date: string;
@@ -24,7 +24,7 @@ interface NewsItem {
   icon: string;
 }
 
-const newsItems: NewsItem[] = [
+export const newsItems: NewsItem[] = [
   {
     id: 13,
     sortDate: "2026-10-09",
@@ -461,163 +461,141 @@ const newsItems: NewsItem[] = [
   },
 ];
 
-const categories: Array<"Tous" | Category> = [
-  "Tous",
-  "Étude",
-  "Revue de code",
-  "Organisation",
-  "Enquête",
-  "Pratique",
+const observedCompanies = [
+  {
+    name: "Atlassian",
+    logo: "/Portfolio/images/veille/Atlassian-Logo-500x281.webp",
+    impact:
+      "87 % des développeurs déclarent livrer plus vite avec l’IA, mais 72 % rencontrent autant ou plus de frictions.",
+    link: "https://www.atlassian.com/blog/development/developer-experience-report-2026",
+  },
+  {
+    name: "Meta",
+    logo: "/Portfolio/images/veille/meta_PNG10.png",
+    impact:
+      "Sur plus de 400 000 modifications analysées, le code IA semble associé à moins de revue et de pannes, mais le contexte moins central des usages peut fausser cette conclusion.",
+    link: "https://drops.dagstuhl.de/entities/document/10.4230/LIPIcs.ESEM.2026.93",
+  },
+  {
+    name: "Microsoft + Accenture",
+    logo: "/Portfolio/images/veille/Accenture_Microsoft_Logo.png",
+    impact:
+      "Une étude portant sur 4 867 développeurs observe 26 % de tâches supplémentaires avec l’IA, mais pas d’amélioration démontrée des apprentissages ou compétences.",
+    link: "https://www.techtarget.com/searchsoftwarequality/news/366632346/The-risks-of-AI-overreliance-in-software-engineering",
+  },
 ];
 
 export default function Veille() {
-  const [expandedId, setExpandedId] = useState<number | null>(null);
-  const [selectedCategory, setSelectedCategory] = useState<string>("Tous");
-
-  const sortedNews = [...newsItems].sort((a, b) =>
-    b.sortDate.localeCompare(a.sortDate),
-  );
-  const filteredNews =
-    selectedCategory === "Tous"
-      ? sortedNews
-      : sortedNews.filter((item) => item.category === selectedCategory);
-  const editionCount = newsItems.filter(
-    (item) => item.recordType === "édition",
-  ).length;
-  const weeklyCount = newsItems.filter(
-    (item) => item.recordType === "hebdomadaire",
-  ).length;
-  const linkedCount = newsItems.filter((item) => item.link).length;
-
   return (
     <div className="veille-container">
       <section className="veille-hero">
         <div className="hero-blur"></div>
         <div className="veille-hero-content">
+          <p className="section-label">VEILLE EN COURS</p>
           <h1>Veille technologique</h1>
           <p>
             Comment l’intelligence artificielle transforme-t-elle la
             collaboration et l’organisation du travail au sein des équipes de
             développement logiciel ?
           </p>
-          <p className="veille-scope-note">
-            Les semaines S1 à S5 sont un classement rétrospectif préparé le 13
-            octobre 2026 ; elles ne constituent pas des dates de consultation.
-            Pour ces entrées, Perplexity Computer a aidé à préparer la veille.
-          </p>
+          <Link className="veille-sources-link" to="/veille/sources">
+            Consulter les entrées et les sources ↗
+          </Link>
         </div>
       </section>
 
-      <section className="filter-section">
+      <section className="veille-synthesis" aria-labelledby="veille-synthesis-title">
         <div className="container">
-          <div className="filter-buttons">
-            {categories.map((category) => (
-              <button
-                key={category}
-                className={`filter-btn ${selectedCategory === category ? "active" : ""}`}
-                onClick={() => setSelectedCategory(category)}
-              >
-                {category}
-              </button>
-            ))}
+          <article className="veille-synthesis-overview">
+            <p className="section-label">QU’EST-CE QUE CETTE VEILLE ?</p>
+            <h2 id="veille-synthesis-title">
+              Comprendre comment l’IA change le travail collectif des développeurs.
+            </h2>
+            <p>
+              Cette veille technologique suit l’évolution des assistants de programmation
+              par intelligence artificielle et observe leurs effets sur la collaboration,
+              la revue de code, la qualité des logiciels, l’apprentissage et l’organisation
+              des équipes. Elle ne se limite donc pas à mesurer la vitesse de génération du
+              code : elle cherche à savoir ce que ces gains produisent dans le travail réel.
+            </p>
+          </article>
+
+          <article className="veille-synthesis-topic">
+            <p className="section-label">SUJET DE LA VEILLE</p>
+            <h2>La collaboration humain-IA peut-elle améliorer durablement le travail en équipe ?</h2>
+            <p>
+              Les sources analysées montrent que les gains individuels peuvent être élevés,
+              tandis que la charge se déplace vers la vérification, la revue des contributions,
+              les tests, la correction des résultats et la gestion des responsabilités.
+            </p>
+          </article>
+
+          <div className="veille-synthesis-grid">
+            <article>
+              <h3>Avantages</h3>
+              <ul>
+                <li>Accélération de la rédaction et de la documentation du code.</li>
+                <li>Automatisation de certaines tâches répétitives.</li>
+                <li>Aide à l’apprentissage, au diagnostic et à l’exploration de solutions.</li>
+                <li>Accès à une assistance disponible rapidement pour les novices comme pour les experts.</li>
+              </ul>
+            </article>
+            <article>
+              <h3>Limites</h3>
+              <ul>
+                <li>Confiance inégale dans les réponses produites et vérification coûteuse.</li>
+                <li>Hausse possible des erreurs apparemment plausibles et de la dette technique.</li>
+                <li>Risque de sur-dépendance, surtout si la compréhension du code diminue.</li>
+                <li>Besoin accru de gouvernance, de revue humaine et de responsabilité explicite.</li>
+              </ul>
+            </article>
           </div>
-        </div>
-      </section>
 
-      <section className="news-grid-section">
-        <div className="container">
-          <div className="news-grid">
-            {filteredNews.map((item) => {
-              const isExpanded = expandedId === item.id;
-
-              return (
-                <article
-                  key={item.id}
-                  className={`news-card ${isExpanded ? "expanded" : ""}`}
-                  onClick={() => setExpandedId(isExpanded ? null : item.id)}
+          <article className="veille-company-observations">
+            <p className="section-label">OBSERVATIONS CONCRÈTES EN ENTREPRISE</p>
+            <h2>Les effets varient selon les méthodes de travail et les niveaux de contexte.</h2>
+            <div className="veille-company-grid">
+              {observedCompanies.map((company) => (
+                <a
+                  className="veille-company-card"
+                  href={company.link}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  key={company.name}
                 >
-                  <div className="news-header">
-                    <div className="news-icon">{item.icon}</div>
-                    <div className="news-meta">
-                      <span className="news-week">{item.week}</span>
-                      <span className="news-date">{item.date}</span>
-                    </div>
-                    <span
-                      className={`news-category category-${item.category.toLowerCase().replace(/ /g, "-")}`}
-                    >
-                      {item.category}
-                    </span>
+                  <img
+                    className="veille-company-logo"
+                    src={company.logo}
+                    alt={`Logo ${company.name}`}
+                  />
+                  <div>
+                    <h3>{company.name}</h3>
+                    <p>{company.impact}</p>
+                    <span className="veille-company-link">Voir l’étude ↗</span>
                   </div>
-
-                  <h3 className="news-title">{item.title}</h3>
-                  {item.source && (
-                    <p className="news-source">Source : {item.source}</p>
-                  )}
-
-                  {isExpanded && (
-                    <div className="news-details">
-                      <p className="news-description">{item.description}</p>
-                      {item.relevance && (
-                        <p className="news-relevance">
-                          <strong>Intérêt pour la problématique : </strong>
-                          {item.relevance}
-                        </p>
-                      )}
-                      {item.preparation && (
-                        <p className="news-preparation">{item.preparation}</p>
-                      )}
-                      {item.link && (
-                        <a
-                          className="news-source-link"
-                          href={item.link}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          onClick={(event) => event.stopPropagation()}
-                        >
-                          Consulter la source d’origine ↗
-                        </a>
-                      )}
-                      {!item.link && item.recordType === "hebdomadaire" && (
-                        <p className="news-no-link">
-                          Aucun lien direct n’était indiqué dans la sélection.
-                        </p>
-                      )}
-                    </div>
-                  )}
-
-                  <div className="news-footer">
-                    <span className="read-more">
-                      {isExpanded ? "← Réduire" : "Lire plus →"}
-                    </span>
-                  </div>
-                </article>
-              );
-            })}
-          </div>
-        </div>
-      </section>
-
-      <section className="stats-section">
-        <div className="container">
-          <h2>Résumé de la veille</h2>
-          <div className="stats-grid">
-            <div className="stat-card">
-              <div className="stat-number">{filteredNews.length}</div>
-              <div className="stat-label">Entrées affichées</div>
+                </a>
+              ))}
             </div>
-            <div className="stat-card">
-              <div className="stat-number">{editionCount}</div>
-              <div className="stat-label">Articles des éditions</div>
-            </div>
-            <div className="stat-card">
-              <div className="stat-number">{weeklyCount}</div>
-              <div className="stat-label">Entrées hebdomadaires S1–S5</div>
-            </div>
-            <div className="stat-card">
-              <div className="stat-number">{linkedCount}</div>
-              <div className="stat-label">Sources avec lien direct</div>
-            </div>
-          </div>
+          </article>
+
+          <article className="veille-professional-opinion">
+            <p className="section-label">MON AVIS — CONTEXTE PROFESSIONNEL</p>
+            <h2>Une veille utile, à condition d’adopter l’IA avec méthode.</h2>
+            <p>
+              Je pense que cette veille est utile professionnellement car elle permet de
+              comprendre les nouveaux usages de l’IA dans le travail des équipes de
+              développement, les méthodes de validation du code et les risques organisationnels.
+              Elle montre qu’une augmentation de la productivité individuelle ne garantit pas
+              automatiquement une meilleure qualité ni une livraison plus fiable.
+            </p>
+            <p>
+              Pour une entreprise, l’enjeu est donc d’adopter progressivement ces outils :
+              définir des règles d’utilisation, vérifier les résultats, préserver la compréhension
+              humaine du code, organiser la revue et conserver une responsabilité identifiable.
+              Cette veille permet ainsi d’éviter de confondre gain de productivité immédiat et
+              gain réel de qualité.
+            </p>
+          </article>
         </div>
       </section>
     </div>

@@ -1,4 +1,4 @@
-import { useId, useState } from "react";
+import { Link } from "react-router-dom";
 import "./ProjectCard.css";
 
 export interface ProjectImage {
@@ -7,11 +7,15 @@ export interface ProjectImage {
 }
 
 export interface ProjectCardProps {
+  slug?: string;
+  detailPath?: string;
   title: string;
   description: string;
   details: string[];
   technologies: string[];
   competencies: string[];
+  participantCount?: number;
+  referentialPoints?: string[];
   images: ProjectImage[];
   category: string;
   icon: string;
@@ -21,29 +25,27 @@ export interface ProjectCardProps {
 }
 
 export default function ProjectCard({
+  slug,
+  detailPath,
   title,
-  description,
-  details,
   technologies,
-  competencies,
-  images,
+  participantCount = 1,
+  referentialPoints = [],
   category,
   icon,
   year,
-  link,
   variant = "personal",
 }: ProjectCardProps) {
-  const [isExpanded, setIsExpanded] = useState(false);
-  const detailsId = useId();
+  const projectPath = detailPath ?? (slug
+    ? `/projects/${slug}`
+    : undefined);
 
   return (
     <article className={`expandable-project-card expandable-project-card--${variant}`}>
-      <button
+      <Link
         className="expandable-project-card__trigger"
-        type="button"
-        aria-expanded={isExpanded}
-        aria-controls={detailsId}
-        onClick={() => setIsExpanded((expanded) => !expanded)}
+        to={projectPath ?? "#"}
+        aria-label={`Voir la page du projet ${title}`}
       >
         <span className="expandable-project-card__icon" aria-hidden="true">
           {icon}
@@ -59,67 +61,24 @@ export default function ProjectCard({
             </span>
           ))}
         </span>
+        <span className="expandable-project-card__indicators" aria-label="Indicateurs du projet">
+          <span title="Langage principal">{"<>"} {technologies[0] ?? "À compléter"}</span>
+          <span title="Concept">◉ {category}</span>
+          <span title="Nombre de participants">👥 {participantCount}</span>
+        </span>
+        {referentialPoints.length > 0 && (
+          <span className="expandable-project-card__referential">
+            Référentiel : {referentialPoints.join(" · ")}
+          </span>
+        )}
         <span className="expandable-project-card__footer">
           <span className="expandable-project-card__category">{category}</span>
           <span className="expandable-project-card__action">
-            {isExpanded ? "Masquer les détails" : "Voir les détails"}
-            <span aria-hidden="true">{isExpanded ? "−" : "+"}</span>
+            Voir la page du projet
+            <span aria-hidden="true">↗</span>
           </span>
         </span>
-      </button>
-
-      {isExpanded && (
-        <div className="expandable-project-card__details" id={detailsId}>
-          <section className="expandable-project-card__section">
-            <h3>Images du projet</h3>
-            <div className="expandable-project-card__gallery">
-              {images.length > 0 ? (
-                images.map((image) => (
-                  <img key={image.src} src={image.src} alt={image.alt} loading="lazy" />
-                ))
-              ) : (
-                <div className="expandable-project-card__image-placeholder">
-                  Images du projet à ajouter
-                </div>
-              )}
-            </div>
-          </section>
-
-          <section className="expandable-project-card__section">
-            <h3>Informations du projet</h3>
-            <p>{description}</p>
-            {details.length > 0 && (
-              <ul>
-                {details.map((detail) => (
-                  <li key={detail}>{detail}</li>
-                ))}
-              </ul>
-            )}
-          </section>
-
-          <section className="expandable-project-card__section">
-            <h3>Compétences mobilisées</h3>
-            <div className="expandable-project-card__skills">
-              {competencies.map((competency) => (
-                <span className="expandable-project-card__tag" key={competency}>
-                  {competency}
-                </span>
-              ))}
-            </div>
-          </section>
-
-          {link && (
-            <a
-              className="expandable-project-card__link"
-              href={link}
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Voir le projet <span aria-hidden="true">↗</span>
-            </a>
-          )}
-        </div>
-      )}
+      </Link>
     </article>
   );
 }

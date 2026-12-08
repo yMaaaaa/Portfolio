@@ -5,21 +5,27 @@ import "./AteliersPro.css";
 
 type SchoolYear = "Première année" | "Deuxième année";
 
-interface Workshop {
+export interface Workshop {
   id: string;
   title: string;
   description: string;
   details: string[];
   technologies: string[];
   competencies: string[];
+  participantCount: number;
+  referentialPoints: string[];
   images: { src: string; alt: string }[];
+  contentBlocks?: Array<
+    | { type: "text"; text: string }
+    | { type: "image"; src: string; alt: string }
+  >;
   category: string;
   year: SchoolYear;
   icon: string;
   link?: string;
 }
 
-const workshops: Workshop[] = [
+export const workshops: Workshop[] = [
   {
     id: "windows-server",
     title: "Gestion d'un Serveur Windows",
@@ -31,6 +37,8 @@ const workshops: Workshop[] = [
     ],
     technologies: ["Windows Server", "Active Directory", "Réseau"],
     competencies: ["Administration système", "Gestion des comptes", "Partage de ressources"],
+    participantCount: 2,
+    referentialPoints: ["À compléter"],
     images: [
       {
         src: "/Portfolio/images/projets/reseaulogique.png",
@@ -39,6 +47,26 @@ const workshops: Workshop[] = [
       {
         src: "/Portfolio/images/projets/reaseauphysique.png",
         alt: "Schéma Réseau Physique",
+      },
+    ],
+    contentBlocks: [
+      {
+        type: "image",
+        src: "/Portfolio/images/projets/reseaulogique.png",
+        alt: "Schéma du réseau logique",
+      },
+      {
+        type: "text",
+        text: "Le schéma logique représente l’organisation des services, des domaines et des relations entre les équipements.",
+      },
+      {
+        type: "image",
+        src: "/Portfolio/images/projets/reaseauphysique.png",
+        alt: "Schéma du réseau physique",
+      },
+      {
+        type: "text",
+        text: "Le schéma physique décrit les équipements connectés, les câbles et les liens matériels du réseau.",
       },
     ],
     category: "Systèmes",
@@ -53,37 +81,29 @@ const workshops: Workshop[] = [
     details: ["Présentation en ligne du parcours et des réalisations."],
     technologies: ["HTML5", "CSS3", "JavaScript"],
     competencies: ["Intégration web", "Responsive design", "Développement frontend"],
+    participantCount: 1,
+    referentialPoints: ["À compléter"],
     images: [
       {
         src: "/Portfolio/images/projets/oldsitecv.png",
         alt: "Ancien Site CV",
       },
     ],
+    contentBlocks: [
+      {
+        type: "image",
+        src: "/Portfolio/images/projets/oldsitecv.png",
+        alt: "Ancien site CV",
+      },
+      {
+        type: "text",
+        text: "Cette capture montre la présentation du parcours, des compétences et des réalisations dans l’ancien site CV.",
+      },
+    ],
     category: "Développement web",
     year: "Première année",
     icon: "🎯",
     link: "https://github.com/yMaaaaa/cvstatique",
-  },
-  {
-    id: "hardware-store",
-    title: "Site de vente de produits hardware en ligne",
-    description:
-      "Application de vente en ligne pour une boutique de matériel informatique, avec catalogue, panier et interface d'administration des commandes.",
-    details: [
-      "Catalogue de produits et panier d'achat.",
-      "Interface d'administration pour la gestion des commandes.",
-    ],
-    technologies: ["Angular", "TypeScript", "Java", "MySQL"],
-    competencies: ["Développement frontend", "Gestion de données", "Application e-commerce"],
-    images: [
-      {
-        src: "/Portfolio/images/projets/placeholder.jpg",
-        alt: "Illustration de l'Application",
-      },
-    ],
-    category: "Application",
-    year: "Première année",
-    icon: "🛒",
   },
   {
     id: "gestion-mission",
@@ -102,6 +122,8 @@ const workshops: Workshop[] = [
     competencies: [
       "Programmation orientée objet", "Conception d'interface", "Accès aux données"
     ],
+    participantCount: 1,
+    referentialPoints: ["À compléter"],
     images: [
       {
         src: "/Portfolio/images/projets/gestionM.png",
@@ -120,6 +142,44 @@ const workshops: Workshop[] = [
         alt: "Menu Consulter Mission",
       },
     ],
+    contentBlocks: [
+      {
+        type: "image",
+        src: "/Portfolio/images/projets/gestionM.png",
+        alt: "Menu Principal",
+      },
+      {
+        type: "text",
+        text: "Le menu principal donne accès aux différentes fonctions de gestion des missions.",
+      },
+      {
+        type: "image",
+        src: "/Portfolio/images/projets/gestionM2.png",
+        alt: "Menu Mission",
+      },
+      {
+        type: "text",
+        text: "Le module Mission centralise la consultation et la navigation entre les missions enregistrées.",
+      },
+      {
+        type: "image",
+        src: "/Portfolio/images/projets/gestionM3.png",
+        alt: "Menu Ajouter Mission",
+      },
+      {
+        type: "text",
+        text: "Le formulaire d’ajout permet de saisir les informations nécessaires à la création d’une mission.",
+      },
+      {
+        type: "image",
+        src: "/Portfolio/images/projets/gestionM4.png",
+        alt: "Menu Consulter Mission",
+      },
+      {
+        type: "text",
+        text: "La vue de consultation affiche les informations enregistrées pour vérifier les missions existantes.",
+      },
+    ],
     category: "Application",
     year: "Deuxième année",
     icon: "☕",
@@ -133,10 +193,49 @@ const workshops: Workshop[] = [
     details: ["Gestion de produits dans une application PHP organisée en MVC."],
     technologies: ["PHP", "MVC", "MySQL"],
     competencies: ["Développement backend", "Architecture MVC", "Gestion de données"],
+    participantCount: 1,
+    referentialPoints: ["À compléter"],
     images: [
       {
-        src: "/Portfolio/images/projets/placeholder.jpg",
+        src: "/Portfolio/images/projets/mvcapp1.jpg",
         alt: "Projet PHP MVC-APP",
+      },
+      {
+        src: "/Portfolio/images/projets/mvcapp2.jpg",
+        alt: "Projet PHP MVC-APP",
+      },
+      {
+        src: "/Portfolio/images/projets/mvcapp3.jpg",
+        alt: "Projet PHP MVC-APP",
+      },
+    ],
+    contentBlocks: [
+      {
+        type: "image",
+        src: "/Portfolio/images/projets/mvcapp1.png",
+        alt: "Première vue du projet PHP MVC",
+      },
+      {
+        type: "text",
+        text: "Cette première vue présente l’interface principale de l’application de gestion de produits.",
+      },
+      {
+        type: "image",
+        src: "/Portfolio/images/projets/mvcapp2.png",
+        alt: "Deuxième vue du projet PHP MVC",
+      },
+      {
+        type: "text",
+        text: "Cette vue illustre une fonctionnalité applicative reliée aux produits ou à leur consultation.",
+      },
+      {
+        type: "image",
+        src: "/Portfolio/images/projets/mvcapp3.png",
+        alt: "Troisième vue du projet PHP MVC",
+      },
+      {
+        type: "text",
+        text: "Cette dernière capture met en évidence le résultat d’une action ou l’affichage des données dans l’application.",
       },
     ],
     category: "Développement web",
@@ -144,17 +243,69 @@ const workshops: Workshop[] = [
     icon: "📦",
   },
   {
-    id: "gestion-agent",
-    title: "Application Android — Gestion Agent",
+    id: "gestion-mission-android",
+    title: "Application Android — Gestion Mission",
     description:
-      "Application Android de gestion d'agents, conçue pour consulter et organiser les informations liées aux agents.",
-    details: ["Application mobile Android dédiée à la gestion d'agents."],
+      "Application Android de gestion de missions, conçue pour consulter et organiser les informations liées aux missions.",
+    details: ["Application mobile Android dédiée à la gestion de missions."],
     technologies: ["Android", "Java"],
     competencies: ["Développement mobile", "Programmation Java", "Gestion d'informations"],
+    participantCount: 1,
+    referentialPoints: ["À compléter"],
     images: [
       {
-        src: "/Portfolio/images/projets/placeholder.jpg",
-        alt: "Gestion d'Agent Android",
+        src: "/Portfolio/images/projets/gestionMissionAndroid1.png",
+        alt: "Gestion de Missions Android",
+      },
+      {
+        src: "/Portfolio/images/projets/gestionMissionAndroid2.png",
+        alt: "Gestion de Missions Android",
+      },
+      {
+        src: "/Portfolio/images/projets/gestionMissionAndroid3.png",
+        alt: "Gestion de Missions Android",
+      },
+      {
+        src: "/Portfolio/images/projets/gestionMissionAndroid4.png",
+        alt: "Gestion de Missions Android",
+      },
+    ],
+    contentBlocks: [
+      {
+        type: "image",
+        src: "/Portfolio/images/projets/gestionMissionAndroid1.png",
+        alt: "Première interface Android de gestion des missions",
+      },
+      {
+        type: "text",
+        text: "Cette vue constitue l’écran principal de l’application Android et permet d’accéder aux informations disponibles.",
+      },
+      {
+        type: "image",
+        src: "/Portfolio/images/projets/gestionMissionAndroid2.png",
+        alt: "Deuxième interface Android de gestion des missions",
+      },
+      {
+        type: "text",
+        text: "Cet écran présente la navigation ou la consultation des missions enregistrées.",
+      },
+      {
+        type: "image",
+        src: "/Portfolio/images/projets/gestionMissionAndroid3.png",
+        alt: "Troisième interface Android de gestion des missions",
+      },
+      {
+        type: "text",
+        text: "Cette interface illustre une saisie, une sélection ou une action réalisée dans l’application.",
+      },
+      {
+        type: "image",
+        src: "/Portfolio/images/projets/gestionMissionAndroid4.png",
+        alt: "Quatrième interface Android de gestion des missions",
+      },
+      {
+        type: "text",
+        text: "Cette dernière vue montre le rendu final ou le détail des missions consultées.",
       },
     ],
     category: "Application mobile",
@@ -172,6 +323,8 @@ const workshops: Workshop[] = [
     ],
     technologies: ["PHP", "Méthode agile", "Travail en équipe"],
     competencies: ["Développement PHP", "Travail collaboratif", "Méthode agile"],
+    participantCount: 4,
+    referentialPoints: ["À compléter"],
     images: [
       {
         src: "/Portfolio/images/projets/placeholder.jpg",
@@ -184,34 +337,45 @@ const workshops: Workshop[] = [
     link: "https://github.com/yMaaaaa/devops-projet",
   },
   {
-    id: "cybersecurity-challenges",
-    title: "Top 114/812 Passtonhack 2025/2026 + Top 7% TryHackMe",
+    id: "passtonhack",
+    title: "Top 114/812 Passtonhack 2025/2026",
     description:
-      "Accomplissement de défis de cybersécurité sur les plateformes Passtonhack (21/22) et TryHackMe, démontrant des compétences avancées en sécurité informatique et en résolution de problèmes complexes.",
-    details: [
-      "Classement Passtonhack : 114e sur 812, avec 21 défis sur 22.",
-      "Classement TryHackMe : top 15%.",
-    ],
-    technologies: [
-      "Kali Linux",
-      "Wireshark",
-      "Metasploit",
-      "Nmap",
-      "Hydra",
-      "OSINT",
-      "Reverse Engineering",
-      "Cryptographie",
-    ],
-    competencies: [
-      "Sécurité informatique",
-      "Analyse",
-      "Résolution de problèmes",
-      "Cryptographie",
-    ],
+      "Réalisation collective de défis de cybersécurité sur la plateforme Passtonhack.",
+    details: ["Classement : 114e sur 812.", "21 défis réalisés sur 22."],
+    technologies: ["Kali Linux", "Wireshark", "Nmap", "Hydra", "OSINT", "Cryptographie"],
+    competencies: ["Sécurité informatique", "Analyse", "Résolution de problèmes", "Cryptographie"],
+    participantCount: 4,
+    referentialPoints: ["À compléter"],
+    images: [],
+    category: "Cybersécurité",
+    year: "Première année",
+    icon: "🔒",
+  },
+  {
+    id: "tryhackme",
+    title: "Top 7% TryHackMe",
+    description:
+      "Accomplissement de parcours pratiques de cybersécurité sur TryHackMe.",
+    details: ["Classement dans le top 7 % de la plateforme."],
+    technologies: ["Kali Linux", "Wireshark", "Metasploit", "Nmap", "Reverse Engineering"],
+    competencies: ["Sécurité informatique", "Analyse", "Résolution de problèmes"],
+    participantCount: 1,
+    referentialPoints: ["À compléter"],
     images: [
       {
         src: "/Portfolio/images/projets/tryhackmebanner.png",
         alt: "Bannière TryHackMe",
+      },
+    ],
+    contentBlocks: [
+      {
+        type: "image",
+        src: "/Portfolio/images/projets/tryhackmebanner.png",
+        alt: "Bannière de profil TryHackMe",
+      },
+      {
+        type: "text",
+        text: "Cette bannière présente les progrès publics réalisés sur TryHackMe, incluant les salles, le classement et les compétences mises en pratique.",
       },
     ],
     category: "Cybersécurité",
@@ -261,11 +425,15 @@ export default function AteliersPro() {
         {filteredWorkshops.map((workshop) => (
           <ProjectCard
             key={workshop.id}
+            slug={workshop.id}
+            detailPath={`/ateliers-pro/${workshop.id}`}
             title={workshop.title}
             description={workshop.description}
             details={workshop.details}
             technologies={workshop.technologies}
             competencies={workshop.competencies}
+            participantCount={workshop.participantCount}
+            referentialPoints={workshop.referentialPoints}
             images={workshop.images}
             category={workshop.category}
             icon={workshop.icon}

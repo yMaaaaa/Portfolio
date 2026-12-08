@@ -8,6 +8,10 @@ import Competences from "./pages/Competences";
 import CurriculumVitae from "./pages/CurriculumVitae";
 import Stage from "./pages/Stage";
 import PageMotion from "./components/PageMotion/PageMotion";
+import ProjectDetail from "./pages/ProjectDetail";
+import VeilleSources from "./pages/VeilleSources";
+import { projects } from "./pages/Projects";
+import { workshops } from "./pages/AteliersPro";
 
 type Theme = "light" | "space";
 
@@ -50,8 +54,17 @@ function App() {
             <Route path="/stage/*" element={<Stage />} />
             <Route path="/ateliers-pro" element={<AteliersPro />} />
             <Route path="/veille" element={<Veille />} />
+            <Route path="/veille/sources" element={<VeilleSources />} />
             <Route path="/competences" element={<Competences />} />
             <Route path="/projects" element={<Projects />} />
+            <Route
+              path="/projects/:projectId"
+              element={<ProjectDetail projects={projects} backTo="/projects" backLabel="Retour aux projets personnels" />}
+            />
+            <Route
+              path="/ateliers-pro/:projectId"
+              element={<ProjectDetail projects={workshops} backTo="/ateliers-pro" backLabel="Retour aux ateliers" />}
+            />
             <Route path="/contact" element={<Contact />} />
             <Route path="/personal" element={<Personal />} />
           </Routes>

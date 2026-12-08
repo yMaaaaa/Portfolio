@@ -22,6 +22,24 @@
   padding-top: 15px;
 }
 
+.competence-project-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-top: 16px;
+  padding-top: 14px;
+  border-top: 1px solid rgb(var(--theme-foreground-rgb) / 10%);
+  color: rgb(var(--theme-foreground-rgb) / 65%);
+  font-size: 0.72rem;
+}
+
+.competence-project-links a {
+  color: var(--mist);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
 .competence-note {
   display: flex;
   align-items: flex-end;
